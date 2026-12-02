@@ -53,11 +53,16 @@ jobs:
           NOTION_SLEEP_DB_ID: ${{ secrets.NOTION_SLEEP_DB_ID }}
           GARMIN_ACTIVITIES_FETCH_LIMIT: ${{ inputs.GARMIN_ACTIVITIES_FETCH_LIMIT || '10' }}
           TZ: 'Europe/Amsterdam'
+        # Elk onderdeel los: een fout bij activiteiten mag stappen en slaap niet tegenhouden.
+        # De run faalt nog wel (en mailt), zodat je ziet dat er iets mis is.
         run: |
-          uv run python -m src.workflows.garmin-activities
-          uv run python -m src.workflows.personal-records
-          uv run python -m src.workflows.daily-steps
-          uv run python -m src.workflows.sleep-data
+          status=0
+          for wf in garmin-activities personal-records daily-steps sleep-data; do
+            echo "::group::$wf"
+            uv run python -m src.workflows.$wf || { echo "::error::$wf mislukt"; status=1; }
+            echo "::endgroup::"
+          done
+          exit $status
 
       # Vernieuwde token versleuteld bewaren voor de volgende run, ook als een stap faalde.
       - name: Encrypt Garmin token
