@@ -125,9 +125,6 @@ def activity_exists(
 ) -> dict | None:
     # Check if an activity already exists in the Notion database and return it if found.
 
-    # Determine the correct activity type for the lookup
-    lookup_type = "Stretching" if "stretch" in activity_name.lower() else activity_type
-
     # Create a time window to search for the activity. Notion has been observed to truncate datetimes to the minutes in
     # some instances, causing the lookup using exact datetime to fail.
     # TODO: We should store the activity ID in the Notion page to avoid this complexity.
@@ -140,8 +137,9 @@ def activity_exists(
             "and": [
                 {"property": "Date", "date": {"on_or_after": lookup_min_date.isoformat()}},
                 {"property": "Date", "date": {"on_or_before": lookup_max_date.isoformat()}},
-                # Further refine the search by activity type and name
-                {"property": "Activity Type", "select": {"equals": lookup_type}},
+                # Niet filteren op Activity Type: een sport die nog geen optie is in Notion
+                # (bv. "Bouldering") geeft dan een 400 en laat de hele sync falen.
+                # Datum (±5 min) + naam is genoeg; bij aanmaken maakt Notion de nieuwe optie zelf aan.
                 {"property": "Activity Name", "title": {"equals": activity_name}}
             ]
         }
