@@ -45,15 +45,38 @@ def format_activity_type(activity_type: str, activity_name: str = "") -> tuple[s
     activity_subtype = formatted_type
     activity_type = formatted_type
 
-    # Map of specific subtypes to their main types
+    # Map of specific subtypes to their main types.
+    # Varianten van dezelfde sport komen onder één hoofdtype; de precieze soort blijft in Subactivity Type.
+    # Een sport die hier niet staat werkt ook: Notion maakt de nieuwe optie bij het aanmaken zelf aan.
     activity_mapping = {
         "Barre": "Strength",
         "Indoor Cardio": "Cardio",
+        "Hiit": "Cardio",
+        "Elliptical": "Cardio",
+        "Stair Climbing": "Cardio",
         "Indoor Cycling": "Cycling",
+        "Road Biking": "Cycling",
+        "Mountain Biking": "Cycling",
+        "Gravel Cycling": "Cycling",
+        "Virtual Ride": "Cycling",
+        "Cyclocross": "Cycling",
+        "E Bike Fitness": "Cycling",
+        "E Bike Mountain": "Cycling",
         "Indoor Rowing": "Rowing",
         "Speed Walking": "Walking",
+        "Casual Walking": "Walking",
+        "Indoor Walking": "Walking",
+        "Mountaineering": "Hiking",
         "Strength Training": "Strength",
-        "Treadmill Running": "Running"
+        "Treadmill Running": "Running",
+        "Indoor Running": "Running",
+        "Track Running": "Running",
+        "Virtual Run": "Running",
+        "Street Running": "Running",
+        "Bouldering": "Climbing",
+        "Indoor Climbing": "Climbing",
+        "Rock Climbing": "Climbing",
+        "Climbing": "Climbing",
     }
 
     # Special replacement for Rowing V2
